@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏦 Aplikasi Prediksi Deposito</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 30px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            padding: 30px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 20px;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.1em;
+        }
+        
+        .info-box {
+            background: #e3f2fd;
+            border-left: 5px solid #2196f3;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .info-box p {
+            margin: 5px 0;
+            color: #1565c0;
+        }
+        
+        .form-group {
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .form-group h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        label {
+            font-weight: bold;
+            color: #34495e;
+            min-width: 100px;
+        }
+        
+        input[type="number"] {
+            padding: 10px 15px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            width: 150px;
+        }
+        
+        input[type="number"]:focus {
+            border-color: #667eea;
+            outline: none;
+        }
+        
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-success {
+            background: #4caf50;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #45a049;
+        }
+        
+        .btn-danger {
+            background: #f44336;
+            color: white;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-danger:hover {
+            background: #d32f2f;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: bold;
+        }
+        
+        tr:hover {
+            background: #f5f5f5;
+        }
+        
+        .result-box {
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .result-success {
+            background: #e8f5e9;
+            border: 2px solid #4caf50;
+            color: #2e7d32;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+        
+        .result-info {
+            background: #e3f2fd;
+            border: 2px solid #2196f3;
+            color: #1565c0;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏦 APLIKASI PREDIKSI DEPOSITO</h1>
+            <p class="subtitle">Prediksi Jumlah Tabungan Deposito Berdasarkan Waktu</p>
+            
+            <div class="info-box">
+                <p><strong>💡 Konsep:</strong> Aplikasi ini menggunakan 1 NEURON (regresi linear) untuk memprediksi jumlah deposito di masa depan berdasarkan pola data yang ada.</p>
+                <p><strong>📊 Cara Kerja:</strong> Input data bulan dan jumlah deposito → Latih model → Prediksi untuk bulan berikutnya!</p>
+            </div>
+        </header>
+
+        <!-- Form Tambah Data -->
+        <div class="form-group">
+            <h2>➕ Tambah Data Deposito</h2>
+            <form method="POST" action="/tambah" class="form-row">
+                <div>
+                    <label>Bulan ke-:</label>
+                    <input type="number" name="bulan" min="1" required placeholder="Contoh: 1">
+                </div>
+                <div>
+                    <label>Jumlah (Rp):</label>
+                    <input type="number" step="1000" name="jumlah" min="100000" required placeholder="Contoh: 1000000">
+                </div>
+                <button type="submit" class="btn-primary">💾 Simpan Data</button>
+            </form>
+        </div>
+
+        <!-- Form Cari Data -->
+        <div class="form-group">
+            <h2>🔍 Cari Data Deposito</h2>
+            <form method="POST" action="/cari" class="form-row">
+                <div>
+                    <label>Cari Bulan:</label>
+                    <input type="number" name="target_bulan" min="1" required>
+                </div>
+                <button type="submit" class="btn-primary">🔎 Cari</button>
+            </form>
+        </div>
+
+        <!-- Tabel Data -->
+        <h2>📋 Data Deposito yang Tersimpan</h2>
+        {% if data %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Bulan ke-</th>
+                        <th>Jumlah Deposito (Rp)</th>
+                        <th>Tanggal Input</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in data %}
+                    <tr>
+                        <td>{{ row[0] }}</td>
+                        <td><strong>{{ row[1] }}</strong></td>
+                        <td>Rp {{ "{:,.0f}".format(row[2]) }}</td>
+                        <td>{{ row[3].strftime('%d-%m-%Y %H:%M') }}</td>
+                        <td><a href="/hapus/{{ row[0] }}" class="btn-danger" onclick="return confirm('Hapus data ini?')">🗑️ Hapus</a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <div class="empty-state">
+                <p>📭 Belum ada data. Tambahkan data deposito terlebih dahulu!</p>
+            </div>
+        {% endif %}
+
+        <!-- Hasil Pencarian -->
+        {% if search_result %}
+            <div class="result-box result-info">
+                <h3>✅ Hasil Pencarian</h3>
+                <p><strong>Bulan ke-{{ search_result[1] }}</strong> ditemukan!</p>
+                <p>Jumlah Deposito: <strong>Rp {{ "{:,.0f}".format(search_result[2]) }}</strong></p>
+            </div>
+        {% endif %}
+
+        <!-- Latih Model -->
+        <div class="form-group">
+            <h2>🤖 Latih Model Prediksi</h2>
+            <p>Model akan belajar dari data yang ada untuk membuat prediksi.</p>
+            <a href="/latih" class="btn-success" style="display: inline-block; margin-top: 10px;">
+                🧠 Latih Model (1 Neuron)
+            </a>
+        </div>
+
+        <!-- Parameter Model -->
+        <div class="form-group">
+            <h2>⚙️ Parameter Model</h2>
+            {% if model_params %}
+                <div class="result-box result-info">
+                    <p><strong>Formula Prediksi:</strong> y = {{ "{:.4f}".format(model_params[0]) }} × x + {{ "{:.2f}".format(model_params[1]) }}</p>
+                    <p><strong>Slope (Kemiringan):</strong> {{ "{:.4f}".format(model_params[0]) }}</p>
+                    <p><strong>Intercept (Titik Potong):</strong> Rp {{ "{:,.2f}".format(model_params[1]) }}</p>
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <p>⚠️ Model belum dilatih. Klik tombol "Latih Model" di atas!</p>
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Form Prediksi -->
+        <div class="form-group">
+            <h2>🔮 Prediksi Deposito Masa Depan</h2>
+            <form method="POST" action="/prediksi" class="form-row">
+                <div>
+                    <label>Prediksi untuk Bulan ke-:</label>
+                    <input type="number" name="bulan_prediksi" min="1" required>
+                </div>
+                <button type="submit" class="btn-primary">🎯 Hitung Prediksi</button>
+            </form>
+        </div>
+
+        <!-- Hasil Prediksi -->
+        {% if prediksi %}
+            <div class="result-box result-success">
+                <h3>🎉 Hasil Prediksi</h3>
+                <p><strong>Bulan ke-{{ bulan_target }}:</strong></p>
+                <p>Jumlah Deposito Diprediksi: <strong>Rp {{ "{:,.0f}".format(prediksi) }}</strong></p>
+            </div>
+        {% endif %}
+
+    </div>
+</body>
+</html>
